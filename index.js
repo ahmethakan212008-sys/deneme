@@ -150,7 +150,7 @@ const SUPABASE_URL = "https://yvmgmhtmlxymaezmhxlh.supabase.co";
         function klasorDegistir(tur) {
             aktifKlasor = tur;
             applicationTypes.forEach((type) => {
-                const buttonId = { Oyuncu: "folderOyuncu", Whitelist: "folderWhitelist", Moderatör: "folderMod", Yetkili: "folderYetkili", Verifyed: "folderVerifyed" , Security: "folderSecurity", Terorist: "folderTerorist", Obur: "folderObur" }[type];
+                const buttonId = { Oyuncu: "folderOyuncu", Whitelist: "folderWhitelist", Moderatör: "folderMod", Yetkili: "folderYetkili", Verifyed: "folderVerifyed" , Security: "folderSecurity", Terorist: "folderTerorist", "Obur üye": "folderObur" }[type];
                 document.getElementById(buttonId).classList.toggle("active", tur === type);
             });
             document.getElementById("thDinamik").textContent = tur === "Oyuncu" || tur === "Whitelist" ? "Karakter adı" : "Başvuru alanı";
@@ -233,7 +233,7 @@ const SUPABASE_URL = "https://yvmgmhtmlxymaezmhxlh.supabase.co";
         document.getElementById("rpForm").addEventListener("input", gondermeDurumunuGuncelle);
         document.getElementById("rpForm").addEventListener("change", gondermeDurumunuGuncelle);
         document.getElementById("loginPopover").addEventListener("submit", yetkiliGirisi);
-        document.getElementById("loginToggle").addEventListener("lick", () => {
+        document.getElementById("loginToggle").addEventListener("click", () => {
             const isExpanded = document.getElementById("loginToggle").getAttribute("aria-expanded") === "true";
             loginPopoverGoster(!isExpanded);
         });

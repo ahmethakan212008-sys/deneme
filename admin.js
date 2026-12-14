@@ -69,7 +69,7 @@ const SUPABASE_URL = "https://yvmgmhtmlxymaezmhxlh.supabase.co";
             try {
                 const { data, error } = await
                     supabaseClient
-                        .from("başvurular")
+                        .from("basvurular")
                         .select("*")
                         .order("created_at", {	ascending:
                     false });
