@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yetkili Paneli | RP Başvuru</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">TurkHaaven <span>Form</span></div>
+        <a class="back-link" href="index.html">Başvuru formuna dön</a>
+    </header>
+
+    <main>
+        <section id="loginScreen" class="card login-card">
+            <p class="eyebrow">Yetkili erişimi</p>
+            <h1>Başvuru paneli</h1>
+            <p class="copy">Gönderilen başvuruları görüntülemek ve durumlarını güncellemek için yetkili şifresiyle giriş yap.</p>
+            <form id="loginForm">
+                <label for="adminPassword">Yetkili şifresi</label>
+                <input type="password" id="adminPassword" autocomplete="current-password" required>
+                <button class="login-button" type="submit">Panele giriş yap</button>
+                <p id="loginError" class="error" role="alert"></p>
+            </form>
+        </section>
+
+        <section id="adminPanel" class="card page hidden">
+            <div class="admin-header">
+                <div>
+                    <p class="eyebrow">Yönetim</p>
+                    <h1>Gönderilen başvurular</h1>
+                </div>
+                <div class="tools-right">
+                    <button type="button" onclick="verileriYenile()">Yenile</button>
+                    <button class="logout-button" type="button" onclick="cikisYap()">Güvenli çıkış</button>
+                </div>
+            </div>
+            <div class="admin-tools">
+                <div class="folders">
+                    <button id="folderOyuncu" class="folder-button active" type="button" onclick="klasorDegistir('Oyuncu')">Oyuncu (<span id="countOyuncu">0</span>)</button>
+                    <button id="folderWhitelist" class="folder-button" type="button" onclick="klasorDegistir('Whitelist')">Whitelist (<span id="countWhitelist">0</span>)</button>
+                    <button id="folderMod" class="folder-button" type="button" onclick="klasorDegistir('Moderatör')">Moderatör (<span id="countMod">0</span>)</button>
+                    <button id="folderYetkili" class="folder-button" type="button" onclick="klasorDegistir('Yetkili')">Yetkili (<span id="countYetkili">0</span>)</button>
+                    <button id="folderVerifyed" class="folder-button" type="button" onclick="klasorDegistir('Verifyed')">Doğrulanmış kullanıcı (<span id="countVerifyed">0</span>)</button>
+                    <button id="folderSecurity" class="folder-button" type="button" onclick="klasorDegistir('Security')">Güvenlik (<span id="countSecurity">0</span>)</button>
+                    <button id="folderTerorist" class="folder-button" type="button" onclick="klasorDegistir('Terorist')">Terorist (<span id="countTerorist">0</span>)</button>
+                    <button id="folderObur" class="folder-button" type="button" onclick="klasorDegistir('Obur üye')">Obur üye (<span id="countObur">0</span>)</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Discord</th>
+                            <th>Yaş</th>
+                            <th id="dynamicHeading">Karakter adı</th>
+                            <th>Durum</th>
+                            <th>Değerlendirme</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationList"></tbody>
+                </table>
+            </div>
+            <p id="connectionNotice" class="notice hidden" role="alert"></p>
+            <p class="notice warning">Bu statik sayfadaki şifre tek başına güvenli erişim sağlamaz. Supabase anon anahtarını kullanarak API çağrıları yapılabilir; özel başvuruları korumak için Supabase Auth ve yetkili kullanıcıya özel RLS politikaları kurun. Service role anahtarını bu dosyaya eklemeyin.</p>
+        </section>
+    </main>
+
+        <script src="admin.js"></script>
+</body>
+</html>
